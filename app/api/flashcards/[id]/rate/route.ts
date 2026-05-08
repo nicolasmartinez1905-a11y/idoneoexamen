@@ -2,11 +2,12 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { difficulty } = await req.json();
-    const flashcardId = params.id;
+    const { id } = await params;
+    const flashcardId = id;
 
     // Validación
     if (!difficulty || !['facil', 'regular', 'dificil'].includes(difficulty)) {
